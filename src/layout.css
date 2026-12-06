@@ -1,22 +1,103 @@
-.ls-shell { max-width: calc(var(--measure) + var(--pad) * 2); margin: auto; padding: var(--space-5) var(--pad); overflow-wrap: anywhere; }
-.ls-shell header,.ls-controls { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); }
-.ls-shell header { justify-content:space-between; padding-bottom:var(--space-2); border-bottom:var(--rule); }
-.ls-shell nav { margin-bottom:var(--space-5); }
-.ls-shell a:not(.ls-skip),input[type=file] { display:inline-flex; align-items:center; min-height:var(--touch-min); max-width:100%; }
-.ls-shell footer { border-top:var(--hair); margin-top:var(--space-6); padding-top:var(--space-3); }
-.ls-shell main:focus:not(:focus-visible) { outline:none; }
-.ls-list { list-style:none; padding:0; }
-.ls-list li { padding:var(--space-4) 0; border-top:var(--hair); }
-.ls-list h3 { margin:var(--space-1) 0; font-size:var(--text-section); }
-.ls-code { white-space:pre-wrap; overflow-wrap:anywhere; padding:var(--space-3); border:var(--hair); font-size:var(--text-secondary); }
-.ls-shell fieldset { min-width:0; padding:0; margin:0 0 var(--space-4); border:0; }
-.ls-shell .ls-check { margin-bottom:var(--space-2); }
-.ls-shell input[type=radio],.ls-shell input[type=checkbox] { flex-shrink:0; }
-.ls-shell .ls-callout { margin-top:var(--space-3); }
-.ls-shell .ls-fill > .ls-icon { color:inherit; }
-.ls-shell .ls-btn { transition:none; }
-.ls-compare { width:100%; border-collapse:collapse; margin:var(--space-4) 0; }
-.ls-compare th,.ls-compare td { display:block; text-align:start; }
-.ls-compare th { border-top:var(--hair); padding-top:var(--space-3); }
-.ls-compare td { padding-bottom:var(--space-3); }
-.ls-level-receipt { font-family:var(--font-ui); }
+.ls-shell {
+  max-width: calc(var(--measure) + var(--pad) * 2);
+  margin: auto;
+  padding: var(--space-5) var(--pad);
+  overflow-wrap: anywhere;
+}
+.ls-shell header,
+.ls-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ls-shell header {
+  justify-content: space-between;
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule);
+}
+.ls-shell nav {
+  margin-bottom: var(--space-5);
+}
+.ls-shell .ls-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.ls-shell .ls-skip:focus {
+  max-width: calc(100% - var(--pad));
+}
+.ls-shell a:not(.ls-skip),
+input[type='file'] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  max-width: 100%;
+}
+.ls-shell footer {
+  border-top: var(--hair);
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+}
+.ls-shell main:focus:not(:focus-visible) {
+  outline: none;
+}
+.ls-list {
+  list-style: none;
+  padding: 0;
+}
+.ls-list li {
+  padding: var(--space-4) 0;
+  border-top: var(--hair);
+}
+.ls-list h3 {
+  margin: var(--space-1) 0;
+  font-size: var(--text-section);
+}
+.ls-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: var(--space-3);
+  border: var(--hair);
+  font-size: var(--text-secondary);
+}
+.ls-shell fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  border: 0;
+}
+.ls-shell .ls-check {
+  margin-bottom: var(--space-2);
+}
+.ls-shell input[type='radio'],
+.ls-shell input[type='checkbox'] {
+  flex-shrink: 0;
+}
+.ls-shell .ls-callout {
+  margin-top: var(--space-3);
+}
+.ls-shell .ls-fill > .ls-icon {
+  color: inherit;
+}
+.ls-shell .ls-btn {
+  transition: none;
+}
+.ls-compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-4) 0;
+}
+.ls-compare th,
+.ls-compare td {
+  display: block;
+  text-align: start;
+}
+.ls-compare th {
+  border-top: var(--hair);
+  padding-top: var(--space-3);
+}
+.ls-compare td {
+  padding-bottom: var(--space-3);
+}
+.ls-level-receipt {
+  font-family: var(--font-ui);
+}

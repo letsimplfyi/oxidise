@@ -668,6 +668,7 @@
                   "type": "rewrite",
                   "prompt": "Replace the gap with an owned, growable UTF-8 name type.",
                   "skeleton": "struct Student { name: ___ }",
+                  "required": [{"pattern":"String","feedback":"Use an owned String, not a borrowed string slice."}],
                   "accepted": [
                     "String",
                     "std::string::String"
@@ -692,6 +693,7 @@
                   "type": "rewrite",
                   "prompt": "Transfer the record into the roster. Enter the missing statement.",
                   "skeleton": "let mut roster: Vec<Student> = Vec::new();\nlet student = Student { name: String::from(\"A\") };\n___",
+                  "required": [{"pattern":"push","feedback":"Append one record with Vec::push."},{"pattern":"student","feedback":"Move the student binding into the roster."}],
                   "accepted": [
                     "roster.push(student);",
                     "Vec::push(&mut roster, student);"
