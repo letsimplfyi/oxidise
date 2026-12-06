@@ -1,0 +1,59 @@
+{
+  "assets": [
+    {
+      "id": "logo",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "mark",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "favicon",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "icon-192",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "icon-512",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "maskable-512",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "splash",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "loading",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "social",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "illustration",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "id": "mascot",
+      "status": "missing",
+      "path": null
+    }
+  ]
+}

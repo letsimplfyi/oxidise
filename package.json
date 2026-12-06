@@ -1,0 +1,21 @@
+{
+  "name": "oxidise",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "node tools/validate.mjs && vite build && node tools/publish.mjs",
+    "check": "node tools/validate.mjs && node --test tests/*.test.js && node tools/check.mjs",
+    "capture": "node tools/capture.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.29.0",
+    "@letsimplfyi/brand": "github:letsimplfyi/brand#bbd8e9ddeb0c8aa636bc385b921a0a617c79c7bf"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.0",
+    "vite": "^7.0.0"
+  }
+}
