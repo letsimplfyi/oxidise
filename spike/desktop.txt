@@ -1,0 +1,54 @@
+Chromium 131.0.6778.33
+/strict CompileError: WebAssembly.instantiate(): Refused to compile or instantiate WebAssembly module because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self'"
+/ i32.load(0): 0
+C {
+  memfsAndSysrootMs: 411.65499999932945,
+  coldReadyMs: 1788.699999999255,
+  compileMs: 1254.6150000002235,
+  linkMs: 151.40500000026077,
+  runMs: 11.34499999973923,
+  output: '\x1B[1;93m>\x1B[0m Untarring sysroot.tar... done.\n' +
+    '\x1B[1;93m>\x1B[0m Fetching and compiling clang... done.\n' +
+    '\x1B[1;93m>\x1B[0m Fetching and compiling lld... done.\n' +
+    '\x1B[1;93m>\x1B[0m clang -cc1 -emit-obj -disable-free -isysroot / -internal-isystem /include/c++/v1 -internal-isystem /include -internal-isystem /lib/clang/8.0.1/include -ferror-limit 19 -fmessage-length 80 -fcolor-diagnostics -O2 -o hello.o -x c hello.c\n' +
+    '\n' +
+    '\x1B[1;93m>\x1B[0m wasm-ld --no-threads --export-dynamic -z stack-size=1048576 -Llib/wasm32-wasi lib/wasm32-wasi/crt1.o hello.o -lc -lc++ -lc++abi -lcanvas -o hello.wasm\n' +
+    '\n' +
+    '\x1B[1;93m>\x1B[0m hello.wasm\n' +
+    'hello\n' +
+    '\n'
+} renderer peak KiB 275952
+Rust {
+  coldReadyMs: 7431.9000000003725,
+  tests: [
+    {
+      source: 'fn main(){println!("hello");}',
+      ms: 5220.410000000149,
+      objectBytes: 4992,
+      stdout: '',
+      stderr: '',
+      error: undefined
+    },
+    {
+      source: 'fn main(){let s=String::from("hi");let _t=s;println!("{}",s);}',
+      ms: 2444.0300000002608,
+      objectBytes: undefined,
+      stdout: '',
+      stderr: 'error[E0382]: borrow of moved value: `s`\n' +
+        ' --> /lesson.rs:1:59\n' +
+        '  |\n' +
+        '1 | fn main(){let s=String::from("hi");let _t=s;println!("{}",s);}\n' +
+        '  |               -                           -               ^ value borrowed here after move\n' +
+        '  |               |                           |\n' +
+        '  |               |                           value moved here\n' +
+        '  |               move occurs because `s` has type `String`, which does not implement the `Copy` trait\n' +
+        '  |\n' +
+        'help: consider cloning the value if the performance cost is acceptable\n' +
+        '  |\n' +
+        '1 | fn main(){let s=String::from("hi");let _t=s.clone();println!("{}",s);}\n' +
+        '  |                                            ++++++++\n' +
+        '\n',
+      error: 'RuntimeError: unreachable'
+    }
+  ]
+} renderer peak KiB 879076
