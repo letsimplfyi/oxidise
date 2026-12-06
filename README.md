@@ -25,6 +25,8 @@ Progress is versioned JSON in localStorage, with file import/export in Settings.
 
 Supply local test PNGs at `public/icons/{icon-192,icon-512,maskable-512}.png` and rebuild. These paths are ignored. For example, solid, throwaway square test fixtures can be made locally with ImageMagick (`magick -size 192x192 xc:white public/icons/icon-192.png`; use 512x512 for both other files). Do not ship these. The manifest and service worker work without them; Chromium install eligibility requires valid icons. Before release, supply founder artwork, update the asset inventory and deliberately change the ignore rule. Inspect the `dist/` being published.
 
+Live compilation: `node tests/live.mjs` downloads the real compilers (about 190 MB) and drives the app under the built headers. It needs network. The runner and its limits are described in [HANDOFF.md](HANDOFF.md).
+
 The optional sibling-style browser check is `node tests/browser.mjs` with `PLAYWRIGHT_MODULE` set to an existing Playwright module and `CHROME` to a Chromium executable. Set `INSTALL_TEST=1` for the local-icon eligibility check, `SHOTS` to an existing directory for screenshots. The harness serves `dist/` locally with production CSP and drives the whole unit offline. No browser automation dependency ships with the app.
 
 The Pages workflow builds and checks PRs and deploys `main` to project `oxidise` on a qualifying push. Set the two Cloudflare secrets as in the brand repo, add the custom domain, and publish corresponding source before deployment. See [HANDOFF.md](HANDOFF.md), [SPIKE.md](SPIKE.md), [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).

@@ -101,3 +101,26 @@ input[type='file'] {
 .ls-level-receipt {
   font-family: var(--font-ui);
 }
+.ls-live {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border: var(--rule);
+}
+.ls-live h3 {
+  margin-top: 0;
+}
+.ls-live h4 {
+  margin: var(--space-3) 0 var(--space-1);
+}
+.ls-live-code {
+  font-size: var(--text-secondary);
+  white-space: pre;
+  overflow: auto;
+}
+.ls-progress {
+  width: 100%;
+  height: 1rem;
+  border: var(--rule);
+  accent-color: var(--ink);
+  background: var(--page);
+}

@@ -1,5 +1,7 @@
 # Browser compiler spike · 6 December 2026
 
+> **Update, same day.** Newer projects (@live-codes/clang-wasm for C, Weblings for Rust) run end to end in Chrome and now power the live panel on branch and release `feature/live-compile`. This file records the earlier, weaker experiment; see HANDOFF.md for what ships.
+
 **Keep Tier 1 as the default.** Desktop Chromium ran a compiled C program and rustc identified a moved value, but this is a large download and the Rust pack does not produce a browser-runnable executable. The experiment and full diagnostic are on local branch `spike/toolchain-pack`, under `spike/`. No compiler or policy exception is in the POC.
 
 ## What ran

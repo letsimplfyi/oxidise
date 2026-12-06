@@ -11,8 +11,10 @@
     "capture": "node tools/capture.mjs"
   },
   "dependencies": {
-    "preact": "^10.29.0",
-    "@letsimplfyi/brand": "github:letsimplfyi/brand#bbd8e9ddeb0c8aa636bc385b921a0a617c79c7bf"
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@letsimplfyi/brand": "github:letsimplfyi/brand#bbd8e9ddeb0c8aa636bc385b921a0a617c79c7bf",
+    "@live-codes/clang-wasm": "0.3.0",
+    "preact": "^10.29.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.0",

@@ -9,6 +9,7 @@ import track from '../content/track.json';
 import { grade, solution } from './grader.js';
 import { load, save, restore, record, blank } from './store.js';
 import { t } from './strings.js';
+import { LivePanel } from './live.jsx';
 const captures = import.meta.glob('../content/captures/*.txt', {
   eager: true,
   query: '?raw',
@@ -44,7 +45,7 @@ function Note({ kind, children }) {
     </div>
   );
 }
-function Task({ s, r, act, advance, last }) {
+function Task({ s, r, act, advance, last, lang }) {
   const read = ['info', 'receipt-demo'].includes(s.type);
   const [value, setValue] = useState(
       s.type === 'reorder' ? s.lines.map((_, i) => i) : s.accepted ? '' : null,
@@ -134,6 +135,9 @@ function Task({ s, r, act, advance, last }) {
           <p class="ls-hint">{t.native}</p>
           <pre class="ls-code">{captures['../content/' + s.capture]}</pre>
         </>
+      )}
+      {s.code && lang !== 'compare' && s.type !== 'receipt-demo' && (s.type === 'info' || demo) && (
+        <LivePanel key={s.id} lang={lang} code={s.code} />
       )}
       <div class="ls-controls">
         {!read && (
@@ -327,6 +331,7 @@ function App() {
               r={results[ix]}
               act={(e) => update(record(p, s.id, e))}
               last={ix === list.length - 1}
+              lang={part.id}
               advance={() => {
                 const missing = list.findIndex((v, i) => i !== ix && !p.steps[v.id]?.done);
                 location.hash =
