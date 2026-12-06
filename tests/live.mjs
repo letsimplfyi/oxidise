@@ -43,7 +43,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-const base = `http://127.0.0.1:${server.address().port}`;
+// BASE_URL tests a deployed site instead of the local dist (for example https://oxidise.letsimpl.fyi).
+const base = process.env.BASE_URL || `http://127.0.0.1:${server.address().port}`;
 const context = await chromium.launchPersistentContext('', {
   executablePath: process.env.CHROME,
   args: ['--no-sandbox'],

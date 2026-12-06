@@ -1,8 +1,13 @@
 /
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /index.html
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/runner/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /runner/*
   Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://weblings.forest-anderson.ca; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
