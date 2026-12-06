@@ -1,0 +1,7 @@
+Toolchain: gcc (GCC) 15.2.0
+Date: 2026-12-06T16:47:58.526Z
+Source SHA256: 0588001465b51956e45d5648468c090cbb181d18265ab09ffd990e4d44ae68b7
+$ gcc -Wall -Wextra lesson.c -o lesson
+Exit: 0
+$ ./lesson
+Exit: 0

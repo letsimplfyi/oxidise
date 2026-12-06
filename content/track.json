@@ -1,0 +1,802 @@
+{
+  "id": "c-rust",
+  "title": "C and Rust",
+  "units": [
+    {
+      "id": "u1",
+      "title": "Getting Started",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-1.-getting-started",
+      "levels": []
+    },
+    {
+      "id": "u2",
+      "title": "Language Basics",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-2.-language-basics",
+      "levels": []
+    },
+    {
+      "id": "u3",
+      "title": "Working with Memory",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-3.-working-with-memory",
+      "levels": [
+        {
+          "id": "l21",
+          "title": "Where does the value live?",
+          "boss": false,
+          "source": {
+            "step": 21,
+            "url": "https://little-book-of.github.io/c/books/en-US/book.html#understanding-memory-layout-stack-heap-data-code",
+            "author": "Duc-Tam Nguyen",
+            "title": "The Little Book of C",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "changes": "Shortened into questions, paired examples and a comparison."
+          },
+          "parts": [
+            {
+              "id": "c",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Code holds instructions. On many native systems, initialized static data lives in data, zero-initialized static data in BSS, and automatic locals on the stack. These are implementation choices. Heap allocations have a separate lifetime.",
+                  "code": "static int limit = 8;\nstatic int seen;\nint main(void) {\n    int local = limit;\n    seen = local;\n    return seen != 8;\n}",
+                  "id": "s21-c-1",
+                  "capture": "captures/s21-c-1.txt"
+                },
+                {
+                  "type": "mcq",
+                  "prompt": "Which object has automatic storage duration?",
+                  "options": [
+                    {
+                      "label": "limit",
+                      "why": "File-scope objects have static storage duration."
+                    },
+                    {
+                      "label": "local",
+                      "why": "Its lifetime ends when execution leaves its block."
+                    },
+                    {
+                      "label": "seen",
+                      "why": "Zero initialization does not make this object local."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Look inside the function."
+                  ],
+                  "id": "s21-c-2"
+                },
+                {
+                  "type": "predict",
+                  "prompt": "Suppose main saved &local for use after its block ended. What would be wrong?",
+                  "options": [
+                    {
+                      "label": "The address would keep local alive.",
+                      "why": "Taking an address does not extend a lifetime."
+                    },
+                    {
+                      "label": "The saved pointer would no longer designate a live local.",
+                      "why": "The block ends the lifetime regardless of where the address was stored."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Separate an address from the lifetime of the object."
+                  ],
+                  "id": "s21-c-3"
+                }
+              ]
+            },
+            {
+              "id": "rust",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Rust locals also have scopes. Box owns a heap allocation. Moving the box transfers that ownership; borrowing its contents does not.",
+                  "id": "s21-rust-1"
+                },
+                {
+                  "type": "compile-or-not",
+                  "prompt": "Does this compile, and why?",
+                  "options": [
+                    {
+                      "label": "Yes: the owner outlives this read.",
+                      "why": "The shared borrow ends before the box is dropped."
+                    },
+                    {
+                      "label": "No: heap data cannot be borrowed.",
+                      "why": "A borrow may refer to live heap data."
+                    }
+                  ],
+                  "answer": 0,
+                  "hints": [
+                    "Find the last use of view."
+                  ],
+                  "code": "fn main() {\n    let owner = Box::new(8);\n    let view = &*owner;\n    println!(\"{view}\");\n}",
+                  "compiles": true,
+                  "id": "s21-rust-2",
+                  "capture": "captures/s21-rust-2.txt"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Compare the two versions.",
+                  "rows": [
+                    "Keep pointers within the lifetime of their objects.",
+                    "A reference cannot be used after its referent dies.",
+                    "Box adds allocation and indirection; a local integer needs neither.",
+                    "Use C for an existing firmware target with only a supported C compiler."
+                  ],
+                  "id": "s21-compare-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l22",
+          "title": "Representing absence",
+          "boss": false,
+          "source": {
+            "step": 22,
+            "url": "https://little-book-of.github.io/c/books/en-US/book.html#pointers-and-addresses",
+            "author": "Duc-Tam Nguyen",
+            "title": "The Little Book of C",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "changes": "Shortened into questions, paired examples and a comparison."
+          },
+          "parts": [
+            {
+              "id": "c",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "A pointer can designate a live object or be null. The function tests before reading; &n gives it a live object.",
+                  "code": "int read_or_zero(const int *p) {\n    return p ? *p : 0;\n}\nint main(void) {\n    int n = 7;\n    return read_or_zero(&n) != 7;\n}",
+                  "id": "s22-c-1",
+                  "capture": "captures/s22-c-1.txt"
+                },
+                {
+                  "type": "predict",
+                  "prompt": "If the guard were removed, what could a null argument do?",
+                  "options": [
+                    {
+                      "label": "Always produce zero.",
+                      "why": "A null pointer is not an integer object holding zero."
+                    },
+                    {
+                      "label": "Make the read undefined.",
+                      "why": "Dereferencing null has no C-defined result, including no guaranteed crash."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Consider what object would be read."
+                  ],
+                  "id": "s22-c-2"
+                },
+                {
+                  "type": "fill",
+                  "prompt": "Complete the call to pass the address of n.",
+                  "skeleton": "read_or_zero(___n)",
+                  "accepted": [
+                    "&"
+                  ],
+                  "why": "The address-of operator produces a pointer to n.",
+                  "hints": [
+                    "Use the unary address-of operator."
+                  ],
+                  "id": "s22-c-3"
+                }
+              ]
+            },
+            {
+              "id": "rust",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "An &T is a shared reference; &mut T permits exclusive access. Neither is nullable in safe Rust. Option<&T> makes the missing case explicit.",
+                  "id": "s22-rust-1"
+                },
+                {
+                  "type": "compile-or-not",
+                  "prompt": "Does this compile, and why?",
+                  "options": [
+                    {
+                      "label": "No: the match omits None.",
+                      "why": "Every variant must be handled; add None => 0."
+                    },
+                    {
+                      "label": "Yes: None becomes zero.",
+                      "why": "A match has no implicit fallback value."
+                    }
+                  ],
+                  "answer": 0,
+                  "hints": [
+                    "List both variants of Option."
+                  ],
+                  "code": "fn read(p: Option<&i32>) -> i32 {\n    match p { Some(n) => *n }\n}\nfn main() { let _ = read(None); }",
+                  "compiles": false,
+                  "id": "s22-rust-2",
+                  "capture": "captures/s22-rust-2.txt"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Compare the two versions.",
+                  "rows": [
+                    "Check whether an optional pointer is null before reading.",
+                    "References must be valid and a match must cover None.",
+                    "The optional reference can use the null representation without a separate tag.",
+                    "A nullable C pointer may be required by a published C ABI."
+                  ],
+                  "id": "s22-compare-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l25",
+          "title": "Who releases the allocation?",
+          "boss": false,
+          "source": {
+            "step": 25,
+            "url": "https://little-book-of.github.io/c/books/en-US/book.html#dynamic-memory-allocation-malloc-calloc-realloc-free",
+            "author": "Duc-Tam Nguyen",
+            "title": "The Little Book of C",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "changes": "Shortened into questions, paired examples and a comparison."
+          },
+          "parts": [
+            {
+              "id": "c",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "malloc reserves uninitialized storage; calloc also clears its bytes. realloc can move a block: keep its old pointer until a nonzero-size request succeeds. free ends the allocation.",
+                  "code": "#include <stdlib.h>\nint main(void) {\n    int *p = calloc(2, sizeof *p);\n    if (!p) return 1;\n    p[1] = 9;\n    free(p);\n}",
+                  "id": "s25-c-1",
+                  "capture": "captures/s25-c-1.txt"
+                },
+                {
+                  "type": "reorder",
+                  "controls": "buttons",
+                  "prompt": "Order these lines so a write uses live storage and allocation failure is handled.",
+                  "lines": [
+                    "free(p);",
+                    "if (!p) return 1;",
+                    "*p = 9;",
+                    "int *p = malloc(sizeof *p);"
+                  ],
+                  "answer": [
+                    3,
+                    1,
+                    2,
+                    0
+                  ],
+                  "why": "Allocate, check, use, then release.",
+                  "hints": [
+                    "The failure check needs an initialized pointer."
+                  ],
+                  "id": "s25-c-2"
+                },
+                {
+                  "type": "predict",
+                  "prompt": "If p = realloc(p, 32) fails, what happens to the original allocation?",
+                  "options": [
+                    {
+                      "label": "It is freed automatically.",
+                      "why": "Failure on a nonzero request leaves the old block untouched."
+                    },
+                    {
+                      "label": "It remains allocated, but p no longer holds its address.",
+                      "why": "Keep the return value in a temporary pointer until success."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Distinguish changing p from changing the block."
+                  ],
+                  "id": "s25-c-3"
+                }
+              ]
+            },
+            {
+              "id": "rust",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "A Vec owns a growable buffer. Its destructor releases that buffer when the owner goes out of scope. Box owns a single value in the same way.",
+                  "id": "s25-rust-1"
+                },
+                {
+                  "type": "compile-or-not",
+                  "prompt": "Does this compile, and why?",
+                  "options": [
+                    {
+                      "label": "Yes: drop consumes the owner.",
+                      "why": "No later operation needs the moved vector."
+                    },
+                    {
+                      "label": "No: only scope exit can release a vector.",
+                      "why": "Explicit drop transfers the value and ends ownership early."
+                    }
+                  ],
+                  "answer": 0,
+                  "hints": [
+                    "Look for uses after drop."
+                  ],
+                  "code": "fn main() {\n    let mut items = vec![4];\n    items.push(9);\n    drop(items);\n}",
+                  "compiles": true,
+                  "id": "s25-rust-2",
+                  "capture": "captures/s25-rust-2.txt"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Compare the two versions.",
+                  "rows": [
+                    "Pair each successful allocation with exactly one release.",
+                    "Moving a Vec prevents the old binding from using its buffer.",
+                    "Vec growth may allocate and move elements; Drop still runs cleanup.",
+                    "C can be appropriate when a host library mandates its own allocation and release functions."
+                  ],
+                  "id": "s25-compare-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l26",
+          "title": "The last owner",
+          "boss": false,
+          "source": {
+            "step": 26,
+            "url": "https://little-book-of.github.io/c/books/en-US/book.html#memory-leaks-and-undefined-behavior",
+            "author": "Duc-Tam Nguyen",
+            "title": "The Little Book of C",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "changes": "Shortened into questions, paired examples and a comparison."
+          },
+          "parts": [
+            {
+              "id": "c",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Leaving a block loses its local pointer, not necessarily its allocation. This path leaks. Freeing too early instead leaves dangling pointers: reading through one or freeing it twice is undefined.",
+                  "code": "#include <stdlib.h>\nint main(void) {\n    int *p = malloc(sizeof *p);\n    if (!p) return 1;\n    *p = 3;\n    return 0;\n}",
+                  "id": "s26-c-1",
+                  "capture": "captures/s26-c-1.txt"
+                },
+                {
+                  "type": "spot-bug",
+                  "prompt": "Select the line where the successful path exits without cleanup.",
+                  "lines": [
+                    "#include <stdlib.h>",
+                    "int main(void) {",
+                    "    int *p = malloc(sizeof *p);",
+                    "    if (!p) return 1;",
+                    "    *p = 3;",
+                    "    return 0;",
+                    "}"
+                  ],
+                  "answer": 5,
+                  "why": "Release p before this return. The earlier return only runs on allocation failure.",
+                  "hints": [
+                    "Trace the path where malloc succeeds."
+                  ],
+                  "id": "s26-c-2"
+                },
+                {
+                  "type": "predict",
+                  "prompt": "Suppose another pointer aliases p. After free(p), what can the alias safely read from that block?",
+                  "options": [
+                    {
+                      "label": "Its previous contents until the allocator reuses it.",
+                      "why": "Bytes looking unchanged do not extend an object lifetime."
+                    },
+                    {
+                      "label": "Nothing from the released block.",
+                      "why": "The allocation has ended for every pointer to it."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "A second pointer is not a second allocation."
+                  ],
+                  "id": "s26-c-3"
+                },
+                {
+                  "type": "receipt-demo",
+                  "prompt": "A native leak check observed this exit. It describes this run, not a guaranteed response from C.",
+                  "code": "#include <stdlib.h>\nint main(void) {\n    int *p = malloc(sizeof *p);\n    if (!p) return 1;\n    *p = 3;\n    return 0;\n}",
+                  "sanitize": true,
+                  "id": "s26-c-4",
+                  "capture": "captures/s26-c-4.txt"
+                }
+              ]
+            },
+            {
+              "id": "rust",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Safe Rust ties access to a live owner. Dropping a Box consumes it. Trying to use the old binding is checked even before execution.",
+                  "id": "s26-rust-1"
+                },
+                {
+                  "type": "compile-or-not",
+                  "prompt": "Does this compile, and why?",
+                  "options": [
+                    {
+                      "label": "Yes: p still has an address.",
+                      "why": "Its binding has been moved into drop."
+                    },
+                    {
+                      "label": "No: the last read uses a moved value.",
+                      "why": "Move the read before drop or let scope exit release the box."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Which call takes ownership?"
+                  ],
+                  "code": "fn main() {\n    let p = Box::new(3);\n    drop(p);\n    println!(\"{}\", *p);\n}",
+                  "compiles": false,
+                  "id": "s26-rust-2",
+                  "capture": "captures/s26-rust-2.txt"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Compare the two versions.",
+                  "rows": [
+                    "Avoid leaks, double release and reads through dangling aliases.",
+                    "The use after moving into drop is rejected. Safe Rust does not prevent every leak.",
+                    "Ownership checking is static. Destruction and allocation still take time.",
+                    "C remains useful to maintain a driver whose supported toolchain and interfaces are C."
+                  ],
+                  "id": "s26-compare-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l29",
+          "title": "One buffer or two?",
+          "boss": false,
+          "source": {
+            "step": 29,
+            "url": "https://little-book-of.github.io/c/books/en-US/book.html#deep-vs-shallow-copies",
+            "author": "Duc-Tam Nguyen",
+            "title": "The Little Book of C",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "changes": "Shortened into questions, paired examples and a comparison."
+          },
+          "parts": [
+            {
+              "id": "c",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Copying a C struct copies its fields. A pointer field is copied as an address, not as a new buffer.",
+                  "code": "struct Row { int *score; };\nint main(void) {\n    int n = 5;\n    struct Row a = { &n }, b = a;\n    *b.score = 7;\n    return *a.score != 7;\n}",
+                  "id": "s29-c-1",
+                  "capture": "captures/s29-c-1.txt"
+                },
+                {
+                  "type": "predict",
+                  "prompt": "What would go wrong if these were two owners of the same heap integer?",
+                  "options": [
+                    {
+                      "label": "Releasing both would release the same block twice.",
+                      "why": "Copying the address did not duplicate ownership of the allocation."
+                    },
+                    {
+                      "label": "They could no longer see each other’s writes.",
+                      "why": "Both still designate the same integer."
+                    }
+                  ],
+                  "answer": 0,
+                  "hints": [
+                    "Count blocks rather than pointers."
+                  ],
+                  "id": "s29-c-2"
+                },
+                {
+                  "type": "mcq",
+                  "prompt": "What would an independent copy of an owned buffer need?",
+                  "options": [
+                    {
+                      "label": "A second pointer variable only.",
+                      "why": "That still aliases the original."
+                    },
+                    {
+                      "label": "Separate storage with the elements copied into it.",
+                      "why": "Each owner can then change and release its own buffer."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Try changing one element after copying."
+                  ],
+                  "id": "s29-c-3"
+                }
+              ]
+            },
+            {
+              "id": "rust",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Assignment moves a Vec. To get an independent Vec of integers, explicitly clone it. What Clone duplicates depends on the type.",
+                  "id": "s29-rust-1"
+                },
+                {
+                  "type": "compile-or-not",
+                  "prompt": "Does this compile, and why?",
+                  "options": [
+                    {
+                      "label": "No: cloning consumes a.",
+                      "why": "Vec::clone borrows its receiver."
+                    },
+                    {
+                      "label": "Yes: the integer vectors own separate buffers.",
+                      "why": "Changing b does not borrow or change a."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Compare clone with let b = a."
+                  ],
+                  "code": "fn main() {\n    let a = vec![5];\n    let mut b = a.clone();\n    b[0] = 7;\n    println!(\"{}\", a[0]);\n}",
+                  "compiles": true,
+                  "id": "s29-rust-2",
+                  "capture": "captures/s29-rust-2.txt"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Compare the two versions.",
+                  "rows": [
+                    "Specify whether copying means sharing or duplicating pointed-to data.",
+                    "A moved non-Copy owner cannot be reused. Clone must be explicit here.",
+                    "Cloning n integers costs O(n) time and storage; moving a Vec does not copy its elements.",
+                    "C suits an existing C library where shallow views are part of its stable interface."
+                  ],
+                  "id": "s29-compare-1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l30",
+          "title": "Student records",
+          "boss": true,
+          "source": {
+            "step": 30,
+            "url": "https://little-book-of.github.io/c/books/en-US/book.html#practice-manual-memory-management",
+            "author": "Duc-Tam Nguyen",
+            "title": "The Little Book of C",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "changes": "Shortened into questions, paired examples and a comparison."
+          },
+          "parts": [
+            {
+              "id": "c",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "The roster owns the record array. This record also owns its name. Read the cleanup order on both paths.",
+                  "code": "#include <stdlib.h>\nstruct Student { char *name; };\nint main(void) {\n    struct Student *r = malloc(sizeof *r);\n    if (!r) return 1;\n    r->name = malloc(2);\n    if (!r->name) { free(r); return 1; }\n    r->name[0] = 'A'; r->name[1] = 0;\n    free(r->name);\n    free(r);\n}",
+                  "id": "s30-c-1",
+                  "capture": "captures/s30-c-1.txt"
+                },
+                {
+                  "type": "predict",
+                  "prompt": "If the last two releases were reversed, why would the second expression be invalid?",
+                  "options": [
+                    {
+                      "label": "Reading the name field would access a released record.",
+                      "why": "The member access itself requires a live struct."
+                    },
+                    {
+                      "label": "The name would already be freed recursively.",
+                      "why": "free does not follow pointer fields."
+                    }
+                  ],
+                  "answer": 0,
+                  "hints": [
+                    "Which object contains the pointer field?"
+                  ],
+                  "id": "s30-c-2"
+                },
+                {
+                  "type": "mcq",
+                  "prompt": "Which cleanup is needed when allocating the name fails?",
+                  "options": [
+                    {
+                      "label": "Release the already allocated record.",
+                      "why": "The record is still live even though the name allocation failed."
+                    },
+                    {
+                      "label": "No cleanup.",
+                      "why": "The first allocation succeeded."
+                    }
+                  ],
+                  "answer": 0,
+                  "hints": [
+                    "Trace each allocation separately."
+                  ],
+                  "id": "s30-c-3"
+                }
+              ]
+            },
+            {
+              "id": "rust",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Rewrite the roster as a Vec<Student>. Give each student an owned name, then move the student into the vector. When the roster drops, its records and their names drop too.",
+                  "id": "s30-rust-1"
+                },
+                {
+                  "type": "rewrite",
+                  "prompt": "Replace the gap with an owned, growable UTF-8 name type.",
+                  "skeleton": "struct Student { name: ___ }",
+                  "accepted": [
+                    "String",
+                    "std::string::String"
+                  ],
+                  "forbidden": [
+                    {
+                      "pattern": "unsafe",
+                      "feedback": "Use safe ownership for this gap."
+                    },
+                    {
+                      "pattern": ".unwrap()",
+                      "feedback": "Handle absence instead of forcing a value."
+                    }
+                  ],
+                  "why": "String owns the name bytes; &str would borrow them.",
+                  "hints": [
+                    "Use the standard owned string type."
+                  ],
+                  "id": "s30-rust-2"
+                },
+                {
+                  "type": "rewrite",
+                  "prompt": "Transfer the record into the roster. Enter the missing statement.",
+                  "skeleton": "let mut roster: Vec<Student> = Vec::new();\nlet student = Student { name: String::from(\"A\") };\n___",
+                  "accepted": [
+                    "roster.push(student);",
+                    "Vec::push(&mut roster, student);"
+                  ],
+                  "forbidden": [
+                    {
+                      "pattern": "unsafe",
+                      "feedback": "Use safe ownership for this gap."
+                    },
+                    {
+                      "pattern": ".unwrap()",
+                      "feedback": "Handle absence instead of forcing a value."
+                    }
+                  ],
+                  "why": "push transfers ownership of student without cloning its name.",
+                  "hints": [
+                    "Use the method that appends one value to a Vec."
+                  ],
+                  "id": "s30-rust-3"
+                },
+                {
+                  "type": "compile-or-not",
+                  "prompt": "Does this compile, and why?",
+                  "options": [
+                    {
+                      "label": "Yes: push borrows the record.",
+                      "why": "push takes the value, not a shared reference."
+                    },
+                    {
+                      "label": "No: s belongs to the roster after push.",
+                      "why": "Read the record through the vector instead, for example with first()."
+                    }
+                  ],
+                  "answer": 1,
+                  "hints": [
+                    "Which binding still owns the record?"
+                  ],
+                  "code": "struct Student { name: String }\nfn main() {\n    let mut roster = Vec::new();\n    let s = Student { name: String::from(\"A\") };\n    roster.push(s);\n    println!(\"{}\", s.name);\n}",
+                  "compiles": false,
+                  "id": "s30-rust-4",
+                  "capture": "captures/s30-rust-4.txt"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "steps": [
+                {
+                  "type": "info",
+                  "prompt": "Compare the two versions.",
+                  "rows": [
+                    "Release each name and the record array, including partial initialization paths.",
+                    "Moving a record transfers its name. Borrows cannot outlive the roster.",
+                    "Names and the vector allocate; dropping n owned names takes O(n) work.",
+                    "A C interface that hands ownership to existing C callers needs its documented cleanup contract."
+                  ],
+                  "id": "s30-compare-1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Structuring Data",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-4.-structuring-data",
+      "levels": []
+    },
+    {
+      "id": "u5",
+      "title": "Input, Output and Files",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-5.-input-output-and-files",
+      "levels": []
+    },
+    {
+      "id": "u6",
+      "title": "Compilation and the build process",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-6.-compilation-and-the-build-process",
+      "levels": []
+    },
+    {
+      "id": "u7",
+      "title": "Working Close to the System",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-7.-working-close-to-the-system",
+      "levels": []
+    },
+    {
+      "id": "u8",
+      "title": "Debugging, Testing and Profiling",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-8.-debugging-testing-and-profiling",
+      "levels": []
+    },
+    {
+      "id": "u9",
+      "title": "Portable and Modern C",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-9.-portable-and-modern-c",
+      "levels": []
+    },
+    {
+      "id": "u10",
+      "title": "Building Real Projects",
+      "source": "https://little-book-of.github.io/c/books/en-US/book.html#chapter-10.-building-real-projects",
+      "levels": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25)
+Date: 2026-12-06T16:48:00.384Z
+Source SHA256: 5d2bf0e45ce8d20c6a5f337ea227b8bc3603d0b86fc023a3bdc9063711f4b312
+$ rustc --edition=2021 lesson.rs -o lesson
+Exit: 1
+error[E0382]: borrow of moved value: `p`
+ --> lesson.rs:4:20
+  |
+2 |     let p = Box::new(3);
+  |         - move occurs because `p` has type `Box<i32>`, which does not implement the `Copy` trait
+3 |     drop(p);
+  |          - value moved here
+4 |     println!("{}", *p);
+  |                    ^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     drop(p.clone());
+  |           ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.

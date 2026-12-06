@@ -1,0 +1,7 @@
+Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25)
+Date: 2026-12-06T16:47:59.424Z
+Source SHA256: 25e5bf7c09fa31874b9e1616c018f29711077cb976a94f49e3ad6f695188d6f8
+$ rustc --edition=2021 lesson.rs -o lesson
+Exit: 0
+$ ./lesson
+Exit: 0

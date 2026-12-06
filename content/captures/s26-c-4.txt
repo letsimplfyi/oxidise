@@ -1,0 +1,19 @@
+Toolchain: gcc (GCC) 15.2.0
+Date: 2026-12-06T16:48:00.136Z
+Source SHA256: ee84663e1d69829511126b4caa635df22cc3522728d4a689eda0b9f246e9de4e
+$ gcc -Wall -Wextra -fsanitize=address,undefined -g lesson.c -o lesson
+Exit: 0
+$ ./lesson
+Exit: 1
+
+=================================================================
+==98264==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x700687480c2b in malloc (/nix/store/si4q3zks5mn5jhzzyri9hhd3cv789vlm-gcc-15.2.0-lib/lib/libasan.so.8+0x121c2b)
+    #1 0x5bfb73e461aa in main /tmp/oxidise-r25AyW/lesson.c:3
+    #2 0x700686b68284 in __libc_start_call_main (/nix/store/fjkx1l5cnskzrqacf08z7i8z17256w0j-glibc-2.42-61/lib/libc.so.6+0x2b284) (BuildId: 07dd754466814ee325a07b385e856af2881336f0)
+    #3 0x700686b68337 in __libc_start_main@GLIBC_2.2.5 (/nix/store/fjkx1l5cnskzrqacf08z7i8z17256w0j-glibc-2.42-61/lib/libc.so.6+0x2b337) (BuildId: 07dd754466814ee325a07b385e856af2881336f0)
+    #4 0x5bfb73e460d4 in _start (/tmp/oxidise-r25AyW/lesson+0x10d4)
+
+SUMMARY: AddressSanitizer: 4 byte(s) leaked in 1 allocation(s).

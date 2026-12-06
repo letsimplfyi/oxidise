@@ -1,0 +1,27 @@
+Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25)
+Date: 2026-12-06T16:48:01.564Z
+Source SHA256: 5941d7d90e30b1208636047acd2d394613b789888bdb81345654588975af082e
+$ rustc --edition=2021 lesson.rs -o lesson
+Exit: 1
+error[E0382]: borrow of moved value: `s`
+ --> lesson.rs:6:20
+  |
+4 |     let s = Student { name: String::from("A") };
+  |         - move occurs because `s` has type `Student`, which does not implement the `Copy` trait
+5 |     roster.push(s);
+  |                 - value moved here
+6 |     println!("{}", s.name);
+  |                    ^^^^^^ value borrowed here after move
+  |
+note: if `Student` implemented `Clone`, you could clone the value
+ --> lesson.rs:1:1
+  |
+1 | struct Student { name: String }
+  | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+5 |     roster.push(s);
+  |                 - you could clone this value
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
